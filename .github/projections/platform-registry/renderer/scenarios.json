@@ -1,0 +1,2450 @@
+{
+  "format": "projections.scenarios",
+  "version": 0,
+  "title": "Platform registry",
+  "renderer": "platform-registry",
+  "scenarios": [
+    {
+      "id": "platforms-arrive",
+      "title": "Platforms, components and runtimes arrive",
+      "description": "The registration list gains two platforms with their api/mapper/repository triples, two GenericPlatform runtimes and two consumers: additions only, the list and its early consumers unchanged.",
+      "before": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/admin.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/admin.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/admin.commands"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "consumer:src/modules/platforms/platform.registry.ts",
+            "kind": "consumer",
+            "label": "modules/platforms/platform.registry"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.commands.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.commands"
+          },
+          {
+            "data": {
+              "file": "src/gamesources/index.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/index.ts"
+              }
+            ],
+            "id": "list:gameSources",
+            "kind": "list",
+            "label": "gameSources"
+          },
+          {
+            "data": {
+              "file": "src/modules/platforms/platform.registry.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "registry:PLATFORM_REGISTRY",
+            "kind": "registry",
+            "label": "PLATFORM_REGISTRY"
+          },
+          {
+            "data": {
+              "crons": {
+                "broadcastAll": "10 * * * *",
+                "syncAll": "0 * * * *"
+              },
+              "killSwitch": "BROADCAST_ENABLED"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.scheduler.ts"
+              }
+            ],
+            "id": "scheduler:PlatformScheduler",
+            "kind": "driver",
+            "label": "PlatformScheduler"
+          },
+          {
+            "data": {
+              "file": "src/modules/broadcast/broadcast.service.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/broadcast/broadcast.service.ts"
+              }
+            ],
+            "id": "service:BroadcastService",
+            "kind": "service",
+            "label": "BroadcastService"
+          }
+        ],
+        "relationships": [
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "derives:consumer:src/modules/admin/admin.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "derives:consumer:src/modules/platforms/platform.registry.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "scheduler:PlatformScheduler",
+            "id": "drives:scheduler->registry",
+            "kind": "drives",
+            "to": "registry:PLATFORM_REGISTRY"
+          }
+        ]
+      },
+      "after": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {
+            "data": {
+              "platform": "epic",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.api.ts"
+              }
+            ],
+            "id": "component:epic:api",
+            "kind": "component",
+            "label": "EpicApi"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.mapper.ts"
+              }
+            ],
+            "id": "component:epic:mapper",
+            "kind": "component",
+            "label": "EpicMapper"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.repository.ts"
+              }
+            ],
+            "id": "component:epic:repository",
+            "kind": "component",
+            "label": "EpicRepository"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.api.ts"
+              }
+            ],
+            "id": "component:xbox:api",
+            "kind": "component",
+            "label": "XboxApi"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.mapper.ts"
+              }
+            ],
+            "id": "component:xbox:mapper",
+            "kind": "component",
+            "label": "XboxMapper"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.repository.ts"
+              }
+            ],
+            "id": "component:xbox:repository",
+            "kind": "component",
+            "label": "XboxRepository"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/admin.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/admin.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/admin.commands"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "consumer:src/modules/platforms/platform.registry.ts",
+            "kind": "consumer",
+            "label": "modules/platforms/platform.registry"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/dto/platform-option.dto.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/dto/platform-option.dto"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.commands.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.service.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.service.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.service"
+          },
+          {
+            "data": {
+              "file": "src/gamesources/index.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/index.ts"
+              }
+            ],
+            "id": "list:gameSources",
+            "kind": "list",
+            "label": "gameSources"
+          },
+          {
+            "data": {
+              "folder": "epic",
+              "key": "epic",
+              "message": "New free game available on **Epic Games**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/index.ts"
+              }
+            ],
+            "id": "platform:epic",
+            "kind": "platform",
+            "label": "Epic Games"
+          },
+          {
+            "data": {
+              "folder": "xbox",
+              "key": "xbox",
+              "message": "New game available on **Xbox Game Pass**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/index.ts"
+              }
+            ],
+            "id": "platform:xbox",
+            "kind": "platform",
+            "label": "Xbox Game Pass"
+          },
+          {
+            "data": {
+              "file": "src/modules/platforms/platform.registry.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "registry:PLATFORM_REGISTRY",
+            "kind": "registry",
+            "label": "PLATFORM_REGISTRY"
+          },
+          {
+            "data": {
+              "platform": "epic"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:epic",
+            "kind": "runtime",
+            "label": "GenericPlatform (epic)"
+          },
+          {
+            "data": {
+              "platform": "xbox"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:xbox",
+            "kind": "runtime",
+            "label": "GenericPlatform (xbox)"
+          },
+          {
+            "data": {
+              "crons": {
+                "broadcastAll": "10 * * * *",
+                "syncAll": "0 * * * *"
+              },
+              "killSwitch": "BROADCAST_ENABLED"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.scheduler.ts"
+              }
+            ],
+            "id": "scheduler:PlatformScheduler",
+            "kind": "driver",
+            "label": "PlatformScheduler"
+          },
+          {
+            "data": {
+              "file": "src/modules/broadcast/broadcast.service.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/broadcast/broadcast.service.ts"
+              }
+            ],
+            "id": "service:BroadcastService",
+            "kind": "service",
+            "label": "BroadcastService"
+          }
+        ],
+        "relationships": [
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:epic",
+            "kind": "aggregates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:xbox",
+            "kind": "aggregates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:epic",
+            "kind": "creates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:xbox",
+            "kind": "creates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "derives:consumer:src/modules/admin/admin.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "derives:consumer:src/modules/platforms/platform.registry.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "derives:consumer:src/modules/subscription/dto/platform-option.dto.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.service.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.service.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "scheduler:PlatformScheduler",
+            "id": "drives:scheduler->registry",
+            "kind": "drives",
+            "to": "registry:PLATFORM_REGISTRY"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:epic",
+            "kind": "offers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:xbox",
+            "kind": "offers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:api",
+            "kind": "provides",
+            "to": "component:epic:api"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:mapper",
+            "kind": "provides",
+            "to": "component:epic:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:repository",
+            "kind": "provides",
+            "to": "component:epic:repository"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:api",
+            "kind": "provides",
+            "to": "component:xbox:api"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:mapper",
+            "kind": "provides",
+            "to": "component:xbox:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:repository",
+            "kind": "provides",
+            "to": "component:xbox:repository"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:epic",
+            "kind": "registers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:xbox",
+            "kind": "registers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "runtime:epic",
+            "id": "sends:runtime:epic->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "runtime:xbox",
+            "id": "sends:runtime:xbox->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "wires:platform:epic->runtime:epic",
+            "kind": "wires",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "wires:platform:xbox->runtime:xbox",
+            "kind": "wires",
+            "to": "runtime:xbox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "subject-arrives",
+      "title": "The registration list is added",
+      "description": "Before PR #29 src/gamesources/index.ts does not exist, so the subject is absent rather than empty; afterwards the list, both platforms and their machinery all read as arriving.",
+      "before": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [],
+        "relationships": [],
+        "presence": "absent",
+        "missingInputs": ["src/gamesources/index.ts"]
+      },
+      "after": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {
+            "data": {
+              "platform": "epic",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.api.ts"
+              }
+            ],
+            "id": "component:epic:api",
+            "kind": "component",
+            "label": "EpicApi"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.mapper.ts"
+              }
+            ],
+            "id": "component:epic:mapper",
+            "kind": "component",
+            "label": "EpicMapper"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.repository.ts"
+              }
+            ],
+            "id": "component:epic:repository",
+            "kind": "component",
+            "label": "EpicRepository"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.api.ts"
+              }
+            ],
+            "id": "component:xbox:api",
+            "kind": "component",
+            "label": "XboxApi"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.mapper.ts"
+              }
+            ],
+            "id": "component:xbox:mapper",
+            "kind": "component",
+            "label": "XboxMapper"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.repository.ts"
+              }
+            ],
+            "id": "component:xbox:repository",
+            "kind": "component",
+            "label": "XboxRepository"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/admin.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/admin.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/admin.commands"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "consumer:src/modules/platforms/platform.registry.ts",
+            "kind": "consumer",
+            "label": "modules/platforms/platform.registry"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.commands.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.commands"
+          },
+          {
+            "data": {
+              "file": "src/gamesources/index.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/index.ts"
+              }
+            ],
+            "id": "list:gameSources",
+            "kind": "list",
+            "label": "gameSources"
+          },
+          {
+            "data": {
+              "folder": "epic",
+              "key": "epic",
+              "message": "New free game available on **Epic Games**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/index.ts"
+              }
+            ],
+            "id": "platform:epic",
+            "kind": "platform",
+            "label": "Epic Games"
+          },
+          {
+            "data": {
+              "folder": "xbox",
+              "key": "xbox",
+              "message": "New game available on **Xbox Game Pass**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/index.ts"
+              }
+            ],
+            "id": "platform:xbox",
+            "kind": "platform",
+            "label": "Xbox Game Pass"
+          },
+          {
+            "data": {
+              "file": "src/modules/platforms/platform.registry.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "registry:PLATFORM_REGISTRY",
+            "kind": "registry",
+            "label": "PLATFORM_REGISTRY"
+          },
+          {
+            "data": {
+              "platform": "epic"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:epic",
+            "kind": "runtime",
+            "label": "GenericPlatform (epic)"
+          },
+          {
+            "data": {
+              "platform": "xbox"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:xbox",
+            "kind": "runtime",
+            "label": "GenericPlatform (xbox)"
+          },
+          {
+            "data": {
+              "crons": {
+                "broadcastAll": "10 * * * *",
+                "syncAll": "0 * * * *"
+              },
+              "killSwitch": "BROADCAST_ENABLED"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.scheduler.ts"
+              }
+            ],
+            "id": "scheduler:PlatformScheduler",
+            "kind": "driver",
+            "label": "PlatformScheduler"
+          },
+          {
+            "data": {
+              "file": "src/modules/broadcast/broadcast.service.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/broadcast/broadcast.service.ts"
+              }
+            ],
+            "id": "service:BroadcastService",
+            "kind": "service",
+            "label": "BroadcastService"
+          }
+        ],
+        "relationships": [
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:epic",
+            "kind": "aggregates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:xbox",
+            "kind": "aggregates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:epic",
+            "kind": "creates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:xbox",
+            "kind": "creates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "derives:consumer:src/modules/admin/admin.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "derives:consumer:src/modules/platforms/platform.registry.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "scheduler:PlatformScheduler",
+            "id": "drives:scheduler->registry",
+            "kind": "drives",
+            "to": "registry:PLATFORM_REGISTRY"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:api",
+            "kind": "provides",
+            "to": "component:epic:api"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:mapper",
+            "kind": "provides",
+            "to": "component:epic:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:repository",
+            "kind": "provides",
+            "to": "component:epic:repository"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:api",
+            "kind": "provides",
+            "to": "component:xbox:api"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:mapper",
+            "kind": "provides",
+            "to": "component:xbox:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:repository",
+            "kind": "provides",
+            "to": "component:xbox:repository"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:epic",
+            "kind": "registers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:xbox",
+            "kind": "registers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "runtime:epic",
+            "id": "sends:runtime:epic->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "runtime:xbox",
+            "id": "sends:runtime:xbox->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "wires:platform:epic->runtime:epic",
+            "kind": "wires",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "wires:platform:xbox->runtime:xbox",
+            "kind": "wires",
+            "to": "runtime:xbox"
+          }
+        ],
+        "presence": "present"
+      }
+    },
+    {
+      "id": "xbox-leaves",
+      "title": "A platform leaves and its announcements change",
+      "description": "Derived from the working tree: Xbox and its components, runtime and every relationship into them leave, Epic's label and announcement sentence change, and the broadcast cron moves.",
+      "before": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {
+            "data": {
+              "platform": "epic",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.api.ts"
+              }
+            ],
+            "id": "component:epic:api",
+            "kind": "component",
+            "label": "EpicApi"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.mapper.ts"
+              }
+            ],
+            "id": "component:epic:mapper",
+            "kind": "component",
+            "label": "EpicMapper"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.repository.ts"
+              }
+            ],
+            "id": "component:epic:repository",
+            "kind": "component",
+            "label": "EpicRepository"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.api.ts"
+              }
+            ],
+            "id": "component:xbox:api",
+            "kind": "component",
+            "label": "XboxApi"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.mapper.ts"
+              }
+            ],
+            "id": "component:xbox:mapper",
+            "kind": "component",
+            "label": "XboxMapper"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.repository.ts"
+              }
+            ],
+            "id": "component:xbox:repository",
+            "kind": "component",
+            "label": "XboxRepository"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/admin.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/admin.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/admin.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType", "gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/dev.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/dev.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/dev.commands"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "consumer:src/modules/platforms/platform.registry.ts",
+            "kind": "consumer",
+            "label": "modules/platforms/platform.registry"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/dto/platform-option.dto.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/dto/platform-option.dto"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.commands.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.service.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.service.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.service"
+          },
+          {
+            "data": {
+              "file": "src/gamesources/index.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/index.ts"
+              }
+            ],
+            "id": "list:gameSources",
+            "kind": "list",
+            "label": "gameSources"
+          },
+          {
+            "data": {
+              "folder": "epic",
+              "key": "epic",
+              "message": "New free game available on **Epic Games**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/index.ts"
+              }
+            ],
+            "id": "platform:epic",
+            "kind": "platform",
+            "label": "Epic Games"
+          },
+          {
+            "data": {
+              "folder": "xbox",
+              "key": "xbox",
+              "message": "New game available on **Xbox Game Pass**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/index.ts"
+              }
+            ],
+            "id": "platform:xbox",
+            "kind": "platform",
+            "label": "Xbox Game Pass"
+          },
+          {
+            "data": {
+              "file": "src/modules/platforms/platform.registry.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "registry:PLATFORM_REGISTRY",
+            "kind": "registry",
+            "label": "PLATFORM_REGISTRY"
+          },
+          {
+            "data": {
+              "platform": "epic"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:epic",
+            "kind": "runtime",
+            "label": "GenericPlatform (epic)"
+          },
+          {
+            "data": {
+              "platform": "xbox"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:xbox",
+            "kind": "runtime",
+            "label": "GenericPlatform (xbox)"
+          },
+          {
+            "data": {
+              "crons": {
+                "broadcastAll": "10 * * * *",
+                "syncAll": "0 * * * *"
+              },
+              "killSwitch": "BROADCAST_ENABLED"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.scheduler.ts"
+              }
+            ],
+            "id": "scheduler:PlatformScheduler",
+            "kind": "driver",
+            "label": "PlatformScheduler"
+          },
+          {
+            "data": {
+              "file": "src/modules/broadcast/broadcast.service.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/broadcast/broadcast.service.ts"
+              }
+            ],
+            "id": "service:BroadcastService",
+            "kind": "service",
+            "label": "BroadcastService"
+          }
+        ],
+        "relationships": [
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:epic",
+            "kind": "aggregates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:xbox",
+            "kind": "aggregates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:epic",
+            "kind": "creates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:xbox",
+            "kind": "creates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "derives:consumer:src/modules/admin/admin.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/dev.commands.ts",
+            "id": "derives:consumer:src/modules/admin/dev.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "derives:consumer:src/modules/platforms/platform.registry.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "derives:consumer:src/modules/subscription/dto/platform-option.dto.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.service.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.service.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "scheduler:PlatformScheduler",
+            "id": "drives:scheduler->registry",
+            "kind": "drives",
+            "to": "registry:PLATFORM_REGISTRY"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:epic",
+            "kind": "offers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:xbox",
+            "kind": "offers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:api",
+            "kind": "provides",
+            "to": "component:epic:api"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:mapper",
+            "kind": "provides",
+            "to": "component:epic:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:repository",
+            "kind": "provides",
+            "to": "component:epic:repository"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:api",
+            "kind": "provides",
+            "to": "component:xbox:api"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:mapper",
+            "kind": "provides",
+            "to": "component:xbox:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:repository",
+            "kind": "provides",
+            "to": "component:xbox:repository"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:epic",
+            "kind": "registers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:xbox",
+            "kind": "registers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "runtime:epic",
+            "id": "sends:runtime:epic->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "runtime:xbox",
+            "id": "sends:runtime:xbox->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "wires:platform:epic->runtime:epic",
+            "kind": "wires",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "wires:platform:xbox->runtime:xbox",
+            "kind": "wires",
+            "to": "runtime:xbox"
+          }
+        ]
+      },
+      "after": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {
+            "data": {
+              "platform": "epic",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.api.ts"
+              }
+            ],
+            "id": "component:epic:api",
+            "kind": "component",
+            "label": "EpicApi"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.mapper.ts"
+              }
+            ],
+            "id": "component:epic:mapper",
+            "kind": "component",
+            "label": "EpicMapper"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.repository.ts"
+              }
+            ],
+            "id": "component:epic:repository",
+            "kind": "component",
+            "label": "EpicRepository"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/admin.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/admin.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/admin.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType", "gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/dev.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/dev.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/dev.commands"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "consumer:src/modules/platforms/platform.registry.ts",
+            "kind": "consumer",
+            "label": "modules/platforms/platform.registry"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/dto/platform-option.dto.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/dto/platform-option.dto"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.commands.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.service.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.service.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.service"
+          },
+          {
+            "data": {
+              "file": "src/gamesources/index.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/index.ts"
+              }
+            ],
+            "id": "list:gameSources",
+            "kind": "list",
+            "label": "gameSources"
+          },
+          {
+            "data": {
+              "folder": "epic",
+              "key": "epic",
+              "message": "New free game on **Epic Games Store**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/index.ts"
+              }
+            ],
+            "id": "platform:epic",
+            "kind": "platform",
+            "label": "Epic Games Store"
+          },
+          {
+            "data": {
+              "file": "src/modules/platforms/platform.registry.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "registry:PLATFORM_REGISTRY",
+            "kind": "registry",
+            "label": "PLATFORM_REGISTRY"
+          },
+          {
+            "data": {
+              "platform": "epic"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:epic",
+            "kind": "runtime",
+            "label": "GenericPlatform (epic)"
+          },
+          {
+            "data": {
+              "crons": {
+                "broadcastAll": "*/20 * * * *",
+                "syncAll": "0 * * * *"
+              },
+              "killSwitch": "BROADCAST_ENABLED"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.scheduler.ts"
+              }
+            ],
+            "id": "scheduler:PlatformScheduler",
+            "kind": "driver",
+            "label": "PlatformScheduler"
+          },
+          {
+            "data": {
+              "file": "src/modules/broadcast/broadcast.service.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/broadcast/broadcast.service.ts"
+              }
+            ],
+            "id": "service:BroadcastService",
+            "kind": "service",
+            "label": "BroadcastService"
+          }
+        ],
+        "relationships": [
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:epic",
+            "kind": "aggregates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:epic",
+            "kind": "creates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "derives:consumer:src/modules/admin/admin.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/dev.commands.ts",
+            "id": "derives:consumer:src/modules/admin/dev.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "derives:consumer:src/modules/platforms/platform.registry.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "derives:consumer:src/modules/subscription/dto/platform-option.dto.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.service.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.service.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "scheduler:PlatformScheduler",
+            "id": "drives:scheduler->registry",
+            "kind": "drives",
+            "to": "registry:PLATFORM_REGISTRY"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:epic",
+            "kind": "offers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:api",
+            "kind": "provides",
+            "to": "component:epic:api"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:mapper",
+            "kind": "provides",
+            "to": "component:epic:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:repository",
+            "kind": "provides",
+            "to": "component:epic:repository"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:epic",
+            "kind": "registers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "runtime:epic",
+            "id": "sends:runtime:epic->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "wires:platform:epic->runtime:epic",
+            "kind": "wires",
+            "to": "runtime:epic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "single",
+      "title": "One revision",
+      "description": "The working tree's extraction, drawn without a comparison.",
+      "extraction": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {
+            "data": {
+              "platform": "epic",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.api.ts"
+              }
+            ],
+            "id": "component:epic:api",
+            "kind": "component",
+            "label": "EpicApi"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.mapper.ts"
+              }
+            ],
+            "id": "component:epic:mapper",
+            "kind": "component",
+            "label": "EpicMapper"
+          },
+          {
+            "data": {
+              "platform": "epic",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/epic.repository.ts"
+              }
+            ],
+            "id": "component:epic:repository",
+            "kind": "component",
+            "label": "EpicRepository"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "api"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.api.ts"
+              }
+            ],
+            "id": "component:xbox:api",
+            "kind": "component",
+            "label": "XboxApi"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "mapper"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.mapper.ts"
+              }
+            ],
+            "id": "component:xbox:mapper",
+            "kind": "component",
+            "label": "XboxMapper"
+          },
+          {
+            "data": {
+              "platform": "xbox",
+              "role": "repository"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/xbox.repository.ts"
+              }
+            ],
+            "id": "component:xbox:repository",
+            "kind": "component",
+            "label": "XboxRepository"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/admin.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/admin.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/admin.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType", "gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/admin/dev.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/admin/dev.commands.ts",
+            "kind": "consumer",
+            "label": "modules/admin/dev.commands"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "consumer:src/modules/platforms/platform.registry.ts",
+            "kind": "consumer",
+            "label": "modules/platforms/platform.registry"
+          },
+          {
+            "data": {
+              "derives": ["gameSources"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/dto/platform-option.dto.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/dto/platform-option.dto"
+          },
+          {
+            "data": {
+              "derives": ["gameSourceNames"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.commands.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.commands.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.commands"
+          },
+          {
+            "data": {
+              "derives": ["GamePlatformType"]
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/subscription/subscription.service.ts"
+              }
+            ],
+            "id": "consumer:src/modules/subscription/subscription.service.ts",
+            "kind": "consumer",
+            "label": "modules/subscription/subscription.service"
+          },
+          {
+            "data": {
+              "file": "src/gamesources/index.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/index.ts"
+              }
+            ],
+            "id": "list:gameSources",
+            "kind": "list",
+            "label": "gameSources"
+          },
+          {
+            "data": {
+              "folder": "epic",
+              "key": "epic",
+              "message": "New free game available on **Epic Games**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/epic/index.ts"
+              }
+            ],
+            "id": "platform:epic",
+            "kind": "platform",
+            "label": "Epic Games"
+          },
+          {
+            "data": {
+              "folder": "xbox",
+              "key": "xbox",
+              "message": "New game available on **Xbox Game Pass**"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/gamesources/xbox/index.ts"
+              }
+            ],
+            "id": "platform:xbox",
+            "kind": "platform",
+            "label": "Xbox Game Pass"
+          },
+          {
+            "data": {
+              "file": "src/modules/platforms/platform.registry.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "registry:PLATFORM_REGISTRY",
+            "kind": "registry",
+            "label": "PLATFORM_REGISTRY"
+          },
+          {
+            "data": {
+              "platform": "epic"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:epic",
+            "kind": "runtime",
+            "label": "GenericPlatform (epic)"
+          },
+          {
+            "data": {
+              "platform": "xbox"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.registry.ts"
+              }
+            ],
+            "id": "runtime:xbox",
+            "kind": "runtime",
+            "label": "GenericPlatform (xbox)"
+          },
+          {
+            "data": {
+              "crons": {
+                "broadcastAll": "10 * * * *",
+                "syncAll": "0 * * * *"
+              },
+              "killSwitch": "BROADCAST_ENABLED"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/platforms/platform.scheduler.ts"
+              }
+            ],
+            "id": "scheduler:PlatformScheduler",
+            "kind": "driver",
+            "label": "PlatformScheduler"
+          },
+          {
+            "data": {
+              "file": "src/modules/broadcast/broadcast.service.ts"
+            },
+            "evidence": [
+              {
+                "kind": "file",
+                "source": "src/modules/broadcast/broadcast.service.ts"
+              }
+            ],
+            "id": "service:BroadcastService",
+            "kind": "service",
+            "label": "BroadcastService"
+          }
+        ],
+        "relationships": [
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:epic",
+            "kind": "aggregates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "registry:PLATFORM_REGISTRY",
+            "id": "aggregates:registry->runtime:xbox",
+            "kind": "aggregates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:epic",
+            "kind": "creates",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "creates:src/modules/platforms/platform.registry.ts->runtime:xbox",
+            "kind": "creates",
+            "to": "runtime:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "derives:consumer:src/modules/admin/admin.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/dev.commands.ts",
+            "id": "derives:consumer:src/modules/admin/dev.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/platforms/platform.registry.ts",
+            "id": "derives:consumer:src/modules/platforms/platform.registry.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "derives:consumer:src/modules/subscription/dto/platform-option.dto.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.commands.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.service.ts",
+            "id": "derives:consumer:src/modules/subscription/subscription.service.ts->list",
+            "kind": "derives-from",
+            "to": "list:gameSources"
+          },
+          {
+            "data": {},
+            "from": "scheduler:PlatformScheduler",
+            "id": "drives:scheduler->registry",
+            "kind": "drives",
+            "to": "registry:PLATFORM_REGISTRY"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/admin/admin.commands.ts",
+            "id": "names:consumer:src/modules/admin/admin.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:epic",
+            "kind": "names",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/subscription.commands.ts",
+            "id": "names:consumer:src/modules/subscription/subscription.commands.ts->platform:xbox",
+            "kind": "names",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:epic",
+            "kind": "offers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "consumer:src/modules/subscription/dto/platform-option.dto.ts",
+            "id": "offers:consumer:src/modules/subscription/dto/platform-option.dto.ts->platform:xbox",
+            "kind": "offers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:api",
+            "kind": "provides",
+            "to": "component:epic:api"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:mapper",
+            "kind": "provides",
+            "to": "component:epic:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "provides:platform:epic->component:epic:repository",
+            "kind": "provides",
+            "to": "component:epic:repository"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:api",
+            "kind": "provides",
+            "to": "component:xbox:api"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:mapper",
+            "kind": "provides",
+            "to": "component:xbox:mapper"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "provides:platform:xbox->component:xbox:repository",
+            "kind": "provides",
+            "to": "component:xbox:repository"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:epic",
+            "kind": "registers",
+            "to": "platform:epic"
+          },
+          {
+            "data": {},
+            "from": "list:gameSources",
+            "id": "registers:list->platform:xbox",
+            "kind": "registers",
+            "to": "platform:xbox"
+          },
+          {
+            "data": {},
+            "from": "runtime:epic",
+            "id": "sends:runtime:epic->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "runtime:xbox",
+            "id": "sends:runtime:xbox->service",
+            "kind": "sends",
+            "to": "service:BroadcastService"
+          },
+          {
+            "data": {},
+            "from": "platform:epic",
+            "id": "wires:platform:epic->runtime:epic",
+            "kind": "wires",
+            "to": "runtime:epic"
+          },
+          {
+            "data": {},
+            "from": "platform:xbox",
+            "id": "wires:platform:xbox->runtime:xbox",
+            "kind": "wires",
+            "to": "runtime:xbox"
+          }
+        ]
+      }
+    }
+  ]
+}
