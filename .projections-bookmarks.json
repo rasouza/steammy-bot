@@ -50,6 +50,13 @@
       "projectionId": "workspace-dependencies",
       "before": "36d6bdd0da809ddc339071f291328113ad8f4bbb",
       "after": "ce2a7f3fff97b87a53eb1a1d2792b55bebe62e36"
+    },
+    {
+      "id": "database-schema-typeorm-migration",
+      "title": "feat: migrate steammy-bot from tscord/mikro-orm to nestjs/necord/typeorm",
+      "projectionId": "database-schema",
+      "before": "00989e4d384f598a13968f8e596b1dfba8c886c9",
+      "after": "600ee26d0bfede64bd96ade411473fa486e8ae3c"
     }
   ]
 }
