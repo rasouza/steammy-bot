@@ -1,0 +1,16 @@
+{
+  "id": "discord-commands",
+  "title": "Discord command surface",
+  "relevance": [
+    "src/modules/**/*.commands.ts",
+    "src/modules/bot/**",
+    "src/modules/subscription/**",
+    "src/modules/admin/**"
+  ],
+  "extractor": {
+    "sources": [".github/projections/discord-commands/extract.mjs"],
+    "access": "files",
+    "command": ["node", ".github/projections/discord-commands/extract.mjs"]
+  },
+  "renderer": "graph"
+}

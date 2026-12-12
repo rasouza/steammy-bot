@@ -1,0 +1,15 @@
+{
+  "id": "broadcast-pipeline",
+  "title": "Broadcast pipeline",
+  "relevance": [
+    "src/modules/platforms/**",
+    "src/modules/broadcast/**",
+    "src/gamesources/**"
+  ],
+  "extractor": {
+    "sources": [".github/projections/broadcast-pipeline/extract.mjs"],
+    "access": "files",
+    "command": ["node", ".github/projections/broadcast-pipeline/extract.mjs"]
+  },
+  "renderer": "dag"
+}

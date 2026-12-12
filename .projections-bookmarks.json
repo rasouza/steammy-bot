@@ -1,0 +1,62 @@
+{
+  "format": "projections.bookmarks",
+  "version": 0,
+  "bookmarks": [
+    {
+      "id": "github-actions-jobs-build-pr-34",
+      "title": "#34 test: add broadcast + sync e2e suites against real Postgres with mocked boundaries (STE-73) (#34)",
+      "projectionId": "github-actions-jobs-build",
+      "before": "36d6bdd0da809ddc339071f291328113ad8f4bbb",
+      "after": "ce2a7f3fff97b87a53eb1a1d2792b55bebe62e36"
+    },
+    {
+      "id": "github-actions-jobs-build-pr-6",
+      "title": "#6 feat: emoji-section release notes with full changelog link (#6)",
+      "projectionId": "github-actions-jobs-build",
+      "before": "cfa61e5fb6f1cf2046422e75bdee7c7862ab6c98",
+      "after": "bd211d1c3f3bfc7604dfff9904d1f5a47f8c1797"
+    },
+    {
+      "id": "github-actions-jobs-build-pr-23",
+      "title": "#23 ci: upload unit test coverage to Codecov (#23)",
+      "projectionId": "github-actions-jobs-build",
+      "before": "7a0c7f9f9bafa65694f170d436f88b98fe17260c",
+      "after": "5008311b9b1562d650f94762dd4dda139234571b"
+    },
+    {
+      "id": "github-actions-jobs-deploy-pr-7",
+      "title": "#7 ci: parallel docker builds and POST coolify webhook (#7)",
+      "projectionId": "github-actions-jobs-deploy",
+      "before": "bd211d1c3f3bfc7604dfff9904d1f5a47f8c1797",
+      "after": "edd4d085bd2d65645668aaff58628702313c46b1"
+    },
+    {
+      "id": "github-actions-jobs-release-pr-6",
+      "title": "#6 feat: emoji-section release notes with full changelog link (#6)",
+      "projectionId": "github-actions-jobs-release",
+      "before": "cfa61e5fb6f1cf2046422e75bdee7c7862ab6c98",
+      "after": "bd211d1c3f3bfc7604dfff9904d1f5a47f8c1797"
+    },
+    {
+      "id": "workspace-dependencies-pr-20",
+      "title": "#20 feat(toolchain): migrate to Nest 12 native ESM with Vitest, oxlint and tsx (#20)",
+      "projectionId": "workspace-dependencies",
+      "before": "b0904ded3ed02772805b77ce6c861e30dc957950",
+      "after": "069757b35855430d09abc6f8e228f0cefdc56fdb"
+    },
+    {
+      "id": "workspace-dependencies-pr-34",
+      "title": "#34 test: add broadcast + sync e2e suites against real Postgres with mocked boundaries (STE-73) (#34)",
+      "projectionId": "workspace-dependencies",
+      "before": "36d6bdd0da809ddc339071f291328113ad8f4bbb",
+      "after": "ce2a7f3fff97b87a53eb1a1d2792b55bebe62e36"
+    },
+    {
+      "id": "database-schema-typeorm-migration",
+      "title": "feat: migrate steammy-bot from tscord/mikro-orm to nestjs/necord/typeorm",
+      "projectionId": "database-schema",
+      "before": "00989e4d384f598a13968f8e596b1dfba8c886c9",
+      "after": "600ee26d0bfede64bd96ade411473fa486e8ae3c"
+    }
+  ]
+}
