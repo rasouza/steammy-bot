@@ -1,11 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "vitest"],
+  "plugins": ["typescript", "vitest", "import"],
   "env": {
     "node": true,
     "jest": true
   },
   "rules": {
+    "import/no-cycle": "error",
     "@typescript-eslint/no-explicit-any": "off",
     "@typescript-eslint/no-floating-promises": "warn",
     "@typescript-eslint/no-unsafe-argument": "warn",
@@ -24,5 +25,65 @@
         "caughtErrorsIgnorePattern": "^_"
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/modules/platforms/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "(^|/)gamesources/[^/]+/",
+                "message": "Use the central gamesources/index.js registry instead of a storefront implementation."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // From gamesources/<platform>/*.ts, ../<sibling>/ crosses platforms.
+      // ../../modules/ and ../../database/ remain available for shared contracts.
+      "files": ["src/gamesources/*/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^\\.\\./[^./][^/]*/|(^|/)gamesources/[^/]+/",
+                "message": "Keep storefronts independent. Move shared contracts to modules/platforms."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/database/entities/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^discord\\.js($|/)|^@discordjs/|(^|/)modules/",
+                "message": "Keep Discord and application services outside database entities."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Registry tests intentionally import concrete platform definitions.
+      "files": [
+        "src/modules/platforms/**/*.spec.ts",
+        "src/gamesources/**/*.spec.ts"
+      ],
+      "rules": { "no-restricted-imports": "off" }
+    }
+  ]
 }
