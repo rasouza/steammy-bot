@@ -13,6 +13,7 @@ import {
 // CommonJS, where TypeORM never needed it: the relation type comes from the
 // lazy arrow below). The type import carries the annotation; the namespace
 // is only dereferenced inside the arrow, after both modules are initialized.
+// oxlint-disable-next-line import/no-cycle -- Oxlint reports the shared Guild module on its first import.
 import type { Guild } from './guild.entity.js';
 import * as guildEntity from './guild.entity.js';
 

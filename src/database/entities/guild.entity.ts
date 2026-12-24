@@ -6,6 +6,7 @@ import {
   PrimaryColumn,
   UpdateDateColumn,
 } from 'typeorm';
+// oxlint-disable-next-line import/no-cycle -- Inverse side of Subscription.guild, resolved lazily by TypeORM.
 import { Subscription } from './subscription.entity.js';
 
 @Entity({ name: 'guild' })

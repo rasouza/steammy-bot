@@ -14,6 +14,12 @@ Two areas, one direction of dependence:
   registry, DI wiring). It never names a platform; it consumes the central
   registration list only.
 
+Run `npm run lint` to check import boundaries. Keep components directly under
+`src/gamesources/<name>/` so the sibling import rule covers them. If you
+introduce nested folders, extend the rule for their relative paths. Generic
+platform code imports the central list, and registry tests may import concrete
+definitions. Shared platform contracts belong in `src/modules/platforms/`.
+
 Throughout this guide, `<name>` is your platform's lowercase identifier
 (e.g. `steam`), and `<Name>` its display label (e.g. `Steam`).
 
