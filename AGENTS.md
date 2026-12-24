@@ -217,6 +217,13 @@ through `/speckit.constitution` → `.specify` → `.plan` → `.tasks` →
 scripts are bash (`--script sh`) and need `bash`, `git`, and `jq` on PATH — keep
 them that way rather than porting them to PowerShell.
 
+Codex is the default Spec Kit integration. OpenCode remains installed.
+In Codex, invoke skills from `.agents/skills/` with `$speckit-specify`,
+`$speckit-plan`, and so on. For the OpenCode commands shown here, replace
+the leading slash with `$` and dots with hyphens. For example,
+`/speckit.bug.assess` becomes `$speckit-bug-assess`. The two Linear skills
+read their instructions from the corresponding files in `.opencode/commands/`.
+
 **Installed extensions** (`specify extension list`; sources in
 `.specify/extensions/<id>/`, commands materialized into `.opencode/commands/`):
 `bug` provides `/speckit.bug.assess` → `.fix` → `.test`, a per-bug triage loop
