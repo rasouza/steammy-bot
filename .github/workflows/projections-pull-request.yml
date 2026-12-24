@@ -15,3 +15,14 @@ jobs:
       actions: read
       contents: read
       pull-requests: write
+
+  # Publish only the comparison images to projections-snapshots. The reusable
+  # workflow uses the saved artifacts and never runs code from the PR checkout.
+  images:
+    needs: compare
+    if: ${{ !cancelled() }}
+    uses: githubnext/projections/.github/workflows/pull-request-images.yml@a5a4b2e521c846dc565c538f1d0a781e648fbda4 # v0.12.0
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
