@@ -1,0 +1,17 @@
+name: Projections PR comment
+on:
+  workflow_run:
+    workflows: [Projections]
+    types: [completed]
+permissions: {}
+concurrency:
+  group: projections-comment-${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha || format('{0}-{1}', github.event.workflow_run.head_repository.full_name, github.event.workflow_run.head_branch) }}
+  cancel-in-progress: ${{ github.event.workflow_run.event == 'pull_request' }}
+jobs:
+  compare:
+    if: github.event.workflow_run.conclusion != 'cancelled'
+    uses: githubnext/projections/.github/workflows/pull-request.yml@a5a4b2e521c846dc565c538f1d0a781e648fbda4 # v0.12.0
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write

@@ -1,0 +1,24 @@
+import { defineConfig } from 'vite';
+import { rendererConfig } from '@githubnext/projections-sdk/vite';
+
+// `npm run build` writes dist/index.html, one self-contained page the host runs
+// in a sandboxed frame, and dist/renderer.json. Commit dist/ with the sources.
+// The build generates the page's entry: the kit's shell mounts `View` from
+// `view` with the capabilities declared here, and under `npm run dev` an edit
+// remounts it in place with the host's current state, without reloading the
+// frame. The definition's `renderer: {bundle}` selects this bundle directly,
+// so `handles` (built-in renderer names a bundle stands in for) stays empty.
+export default defineConfig({
+  ...rendererConfig({
+    view: 'src/view.tsx',
+    name: 'platform-registry',
+    title: 'Platform registry',
+    handles: [],
+    // Diff first: a comparison opens in it.
+    comparisonModes: ['diff', 'side-by-side', 'animated', 'swipe'],
+    // Every relationship is drawn once, on its source card, marked with its
+    // ID in `data-entity-id`, so the checks expect each one drawn and marked.
+    capabilities: { drawsRelationships: true },
+  }),
+  esbuild: { jsx: 'automatic' },
+});

@@ -1,0 +1,23 @@
+{
+  "id": "platform-registry",
+  "title": "Platform registry",
+  "relevance": [
+    "src/gamesources/**",
+    "src/modules/platforms/**",
+    "src/modules/subscription/**",
+    "src/modules/admin/**",
+    "src/modules/broadcast/**"
+  ],
+  "extractor": {
+    "sources": [".github/projections/platform-registry/extract.mjs"],
+    "access": "files",
+    "command": ["node", ".github/projections/platform-registry/extract.mjs"]
+  },
+  "renderer": {
+    "sources": [
+      ".github/projections/platform-registry/renderer/src",
+      ".github/projections/platform-registry/renderer/package.json"
+    ],
+    "bundle": ".github/projections/platform-registry/renderer/dist"
+  }
+}

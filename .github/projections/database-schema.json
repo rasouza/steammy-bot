@@ -1,0 +1,15 @@
+{
+  "id": "database-schema",
+  "title": "Database schema",
+  "relevance": [
+    "src/database/entities/**",
+    "src/database/data-source-options.ts",
+    "src/database/database.module.ts"
+  ],
+  "extractor": {
+    "sources": [".github/projections/database-schema/extract.mjs"],
+    "access": "files",
+    "command": ["node", ".github/projections/database-schema/extract.mjs"]
+  },
+  "renderer": "database"
+}
