@@ -12,6 +12,11 @@
           "speckit.bug.assess",
           "speckit.bug.fix",
           "speckit.bug.test"
+        ],
+        "codex": [
+          "speckit.bug.assess",
+          "speckit.bug.fix",
+          "speckit.bug.test"
         ]
       },
       "registered_skills": [],
@@ -25,6 +30,13 @@
       "priority": 10,
       "registered_commands": {
         "opencode": [
+          "speckit.assess.intake",
+          "speckit.assess.research",
+          "speckit.assess.define",
+          "speckit.assess.shape",
+          "speckit.assess.decide"
+        ],
+        "codex": [
           "speckit.assess.intake",
           "speckit.assess.research",
           "speckit.assess.define",
