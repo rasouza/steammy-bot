@@ -7,7 +7,7 @@
 //   - `broadcast.service.ts`   Discord delivery only.
 // Edges are real call sites: `this.load()`, `platform.sync()`,
 // `this.repository.findPending()`. Injected collaborators that live outside
-// these files (`api`, `mapper`, `repository`, `broadcast`, `embed`,
+// these files (`api`, `mapper`, `repository`, `embed`,
 // `subscriptionRepository`, `client`) come out as ports, which is where the
 // pipeline crosses into the storefront, the catalog and Discord.
 //
@@ -196,7 +196,7 @@ for (const { file, source } of files) {
       data: {
         owner: className,
         ...(cron === null ? {} : { cron: cron[1] }),
-        ...(isScheduler && source.includes('BROADCAST_ENABLED')
+        ...(isScheduler && method.body.includes('BROADCAST_ENABLED')
           ? { killSwitch: 'BROADCAST_ENABLED' }
           : {}),
       },
@@ -225,13 +225,17 @@ for (const { file, source } of files) {
       const receiver = match[1];
       if (IGNORED_RECEIVERS.has(receiver)) continue;
       const call = match[0].replace(/^this\./, '').replace(/\s*\($/, '');
-      const to = `port:${call}`;
-      addEntity(to, {
-        kind: 'port',
-        label: call,
-        data: { collaborator: receiver },
-        evidence: [{ kind: 'file', source: file }],
-      });
+      const delivery = `step:${classNames.get(BROADCAST)}.send`;
+      const internal =
+        file === PLATFORM && call === 'broadcast.send' && entities[delivery];
+      const to = internal ? delivery : `port:${call}`;
+      if (!internal)
+        addEntity(to, {
+          kind: 'port',
+          label: call,
+          data: { collaborator: receiver },
+          evidence: [{ kind: 'file', source: file }],
+        });
       addRelationship(`calls:${from}->${to}`, {
         id: `calls:${from}->${to}`,
         kind: 'calls',

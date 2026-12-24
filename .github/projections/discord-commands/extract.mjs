@@ -58,10 +58,11 @@ function field(block, name) {
 }
 
 function stringField(block, name) {
-  const value = field(block, name);
-  if (value === null) return null;
-  const quoted = value.match(/^'([^']*)'$/);
-  return quoted === null ? value : quoted[1];
+  const literal = block.match(
+    new RegExp(String.raw`\b${name}:\s*(['"])((?:\\.|(?!\1).)*)\1`),
+  );
+  if (literal) return literal[2];
+  return field(block, name);
 }
 
 const entities = {};

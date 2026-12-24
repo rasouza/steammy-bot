@@ -333,7 +333,7 @@ if (listExists) {
       /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*'([^']*gamesources\/index\.js)'/g,
     )) {
       for (const name of match[1].split(',')) {
-        const trimmed = name.replace(/^type\s+/, '').trim();
+        const trimmed = name.trim().replace(/^type\s+/, '');
         if (DERIVED_EXPORTS.has(trimmed)) imported.add(trimmed);
       }
     }

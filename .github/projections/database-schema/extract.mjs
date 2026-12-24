@@ -168,6 +168,7 @@ function stringField(args, name) {
 function columnOf(decorator, declaration) {
   const declared = stringField(decorator.args, 'type');
   const length = field(decorator.args, 'length');
+  const nullable = field(decorator.args, 'nullable');
   return {
     // The name the table has in the database, which is the label that reads
     // as the schema: `guild_id`, not the `guildId` it is bound to in code.
@@ -179,8 +180,9 @@ function columnOf(decorator, declaration) {
       ? { databaseType: `${declared}(${length})` }
       : {}),
     nullable:
-      field(decorator.args, 'nullable') === 'true' ||
-      /\|\s*null\b/.test(declaration.type),
+      nullable === null
+        ? field(decorator.args, 'default') === 'null'
+        : nullable === 'true',
     primaryKey:
       PRIMARY_DECORATORS.has(decorator.name) ||
       field(decorator.args, 'primary') === 'true',
@@ -227,6 +229,7 @@ function entityFileOf(file) {
     const join = entry.decorators.find(
       (decorator) => decorator.name === 'JoinColumn',
     );
+    if (relation.name === 'OneToOne' && !join) continue;
     const target = relation.args.match(
       /=>\s*(?:[A-Za-z_$][A-Za-z0-9_$]*\.)?([A-Za-z_$][A-Za-z0-9_$]*)/,
     );
@@ -235,10 +238,10 @@ function entityFileOf(file) {
       property: entry.property,
       targetClass: target === null ? null : target[1],
       referencedColumn:
-        join === null
+        join === undefined
           ? null
           : (stringField(join.args, 'referencedColumnName') ?? 'id'),
-      joinColumn: join === null ? null : stringField(join.args, 'name'),
+      joinColumn: join === undefined ? null : stringField(join.args, 'name'),
       onDelete: onDelete === null ? null : onDelete[1],
     });
   }
@@ -401,7 +404,9 @@ for (const entry of parsed) {
     // lazy `import type` to a file that is gone) draws no line.
     if (target === undefined) continue;
     const principal = relation.referencedColumn ?? 'id';
-    const column = relation.joinColumn ?? `${relation.property}_${principal}`;
+    const column =
+      relation.joinColumn ??
+      `${relation.property}${principal[0].toUpperCase()}${principal.slice(1)}`;
     const id = `foreign-key:${entry.table}.${column}->${target.table}`;
     if (seen.has(id)) continue;
     seen.add(id);
