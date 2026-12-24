@@ -246,6 +246,29 @@ describe('Broadcast pipeline (e2e)', () => {
     },
   );
 
+  it.each(catalogCases)(
+    'does not fetch or queue offers for a paused $name channel',
+    async ({ catalog }) => {
+      const guild = guildFactory.build();
+      const channel = subscriptionFactory.build({
+        guildId: guild.id,
+        platform: platformFor(catalog).type,
+        paused: true,
+      });
+      const game = gameFor(catalog);
+      await createBroadcastScenario(dataSource.manager, {
+        guilds: [guild],
+        subscriptions: [channel],
+        games: [game],
+      });
+      serveChannels();
+      await runtimeOf(catalog).broadcastPending();
+      expect(fetchSpy).not.toHaveBeenCalledWith(channel.id);
+      expectNoDeliveryTo(channel.id);
+      expect(await isBroadcasted(catalog, game.id)).toBe(true);
+    },
+  );
+
   it('handles multiple guilds independently', async () => {
     const guildA = guildFactory.build({ id: 'dev-guild-a' });
     const guildB = guildFactory.build({ id: 'dev-guild-b' });

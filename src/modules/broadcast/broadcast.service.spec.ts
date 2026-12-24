@@ -295,7 +295,7 @@ describe('BroadcastService', () => {
       const outcome = await service.send(XBOX_MESSAGE, game, 'xbox');
 
       expect(subscriptionRepository.find).toHaveBeenCalledWith({
-        where: { platform: 'xbox' },
+        where: { platform: 'xbox', paused: false },
         relations: { guild: true },
       });
       expect(outcome).toEqual({ delivered: 1, subscribers: 1 });
