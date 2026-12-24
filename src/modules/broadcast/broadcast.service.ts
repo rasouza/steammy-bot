@@ -24,6 +24,15 @@ export class BroadcastService {
     private readonly embed: GameEmbedService,
   ) {}
 
+  // Paused channels opt out of this offer. If all channels are paused,
+  // the normal zero-subscriber rule prevents a backlog on resume.
+  private activeSubscriptions(platform: string): Promise<Subscription[]> {
+    return this.subscriptionRepository.find({
+      where: { platform, paused: false },
+      relations: { guild: true },
+    });
+  }
+
   /**
    * Discord delivery for one game.
    *
@@ -45,10 +54,7 @@ export class BroadcastService {
     // R-4.1: no recipient, no change; with one, the table is never read.
     const subscriptions = recipient
       ? []
-      : await this.subscriptionRepository.find({
-          where: { platform },
-          relations: { guild: true },
-        });
+      : await this.activeSubscriptions(platform);
 
     const embed = this.embed.build(game);
 
