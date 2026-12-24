@@ -1,4 +1,5 @@
 import {
+  Column,
   CreateDateColumn,
   Entity,
   JoinColumn,
@@ -27,6 +28,9 @@ export class Subscription {
 
   @PrimaryColumn({ name: 'guild_id', type: 'varchar', length: 255 })
   guildId: string;
+
+  @Column({ type: 'boolean', default: false })
+  paused: boolean;
 
   @ManyToOne(() => guildEntity.Guild, (guild) => guild.subscriptions, {
     onDelete: 'CASCADE',

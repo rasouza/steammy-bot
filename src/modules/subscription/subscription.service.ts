@@ -65,6 +65,19 @@ export class SubscriptionService {
     );
   }
 
+  async setPaused(
+    platform: GamePlatformType,
+    channelId: string,
+    guildId: string,
+    paused: boolean,
+  ): Promise<void> {
+    const result = await this.subscriptionRepository.update(
+      { platform, id: channelId, guildId },
+      { paused },
+    );
+    if (!result.affected) throw new SubscriptionNotFoundError();
+  }
+
   async remove(
     platform: GamePlatformType,
     channelId: string,
