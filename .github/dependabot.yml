@@ -19,6 +19,9 @@ updates:
     open-pull-requests-limit: 5
     groups:
       npm-minor-patch:
+        # Necord requires discord-api-types 0.37.x. Review pre-1.0 bumps separately.
+        exclude-patterns:
+          - "discord-api-types"
         update-types:
           - "minor"
           - "patch"
